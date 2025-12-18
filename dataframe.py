@@ -9,9 +9,9 @@ class Dataframe:
     #TODO: define read_csv(data_path, dtype_path)
     @classmethod
     def read_csv(cls, data_path, dtype_path):
-        data = read_csv_file(data_path)
-        dtype = read_dtype(dtype_path)
-        return cls(data, dtype)
+        dtypes = read_dtype(dtype_path)
+        data = read_csv_file(data_path, dtypes)
+        return cls(data, dtypes)
 
     #TODO: define count_nulls() # without using bulit-in python functions
     def count_nulls(self):
@@ -72,9 +72,7 @@ class Dataframe:
         
     #TODO: define to_csv()
     def to_csv(self, file_path):
-        write_file(file_path, self.data)
-        pass
-                       
+        write_file(file_path, self.data)                       
     
     
     
