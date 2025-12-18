@@ -22,17 +22,22 @@ def read_csv_file(file_path, dtypes:dict):
         for data in csvFile:
             for i, val in enumerate(data, start=0):
                 if val == "":
-                    Data[headers[i]].append(None)  
-                else:              
-                    if dtypes[headers[i]] == 'int':
-                        Data[headers[i]].append(int(val)) 
-                        # print("Found int: ", val )
-                    elif dtypes[headers[i]] == 'float':
-                        # print("Found float: ", val )
-                        Data[headers[i]].append(float(val))  
-                    elif dtypes[headers[i]] == 'string':
-                        print("Found str: ", val, " in the header" + headers[i] )
-                        Data[headers[i]].append(str(val))      
+                    Data[headers[i]].append(None)
+                else:
+                    try:
+                        if dtypes[headers[i]] == 'int':
+                            Data[headers[i]].append(int(val))
+                            # print("Found int: ", val )
+                        elif dtypes[headers[i]] == 'float':
+                            # print("Found float: ", val )
+                            Data[headers[i]].append(float(val))
+                        elif dtypes[headers[i]] == 'string':
+                            # print("Found str: ", val, " in the header" + headers[i] )
+                            Data[headers[i]].append(str(val))
+                    except ValueError as e:
+                        raise ValueError(f"Cannot convert value '{val}' to type '{dtypes[headers[i]]}' for column '{headers[i]}' at row {cnt + 1}. Error: {e}")
+                    except TypeError as e:
+                        raise TypeError(f"Type error while converting value '{val}' for column '{headers[i]}' at row {cnt + 1}. Error: {e}")      
             # print("\n")
         # print(Data)
     return Data

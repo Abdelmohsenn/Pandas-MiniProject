@@ -1,6 +1,7 @@
 import csv
-from file_handler import read_csv_file, read_dtype, write_file
-import stats
+from .file_handler import read_csv_file, read_dtype, write_file
+from . import stats
+
 class Dataframe:
     def __init__(self, data:dict, dtype:dict):
         self.data = data
@@ -29,7 +30,7 @@ class Dataframe:
         headerRow = ['column', 'nulls', 'max', 'min', 'mean', 'median', 'mode']
         with open('data/describe.csv', 'w') as file:
             writer = csv.writer(file)
-            writer.write(headerRow)
+            writer.writerow(headerRow)
             for col in self.data:
                 nulls = self.count_nulls()[col]
                 if self.dtype[col] in ['int', 'float']:
@@ -57,12 +58,17 @@ class Dataframe:
                     num_strategyFunction = stats.get_col_mean
                 elif num_strategy == 'median':
                     num_strategyFunction = stats.get_col_median
+                else:
+                    raise ValueError(f"Invalid numeric strategy: {num_strategy}. Use 'mean' or 'median'.")
 
                 fillValue = num_strategyFunction(self.data[col])
             else:
                 if cat_strategy == 'mode':
                     cat_strategyFunction = stats.get_col_mode
+                else:
+                    raise ValueError(f"Invalid categorical strategy: {cat_strategy}. Use 'mode'.")
                 fillValue = cat_strategyFunction(self.data[col])
+
             
             for i in range(len(self.data[col])):
                 if self.data[col][i] == None:

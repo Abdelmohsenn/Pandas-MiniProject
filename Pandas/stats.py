@@ -1,3 +1,4 @@
+from functools import reduce
 def get_col_max(col: list):
     """
     Compute the maximum value of a numerical column.
@@ -7,8 +8,20 @@ def get_col_max(col: list):
 
     Returns:
         The maximum value in the column (numeric type).
+
+    Raises:
+        TypeError: If the column contains non-numerical values (strings).
+        ValueError: If the column is empty or contains only None values.
     """
-    return reduce(lambda a, b: a if a > b else b, col)
+    filtered_col = [x for x in col if x is not None]
+
+    if not filtered_col:
+        raise ValueError("Cannot compute max: column is empty or contains only None values")
+
+    try:
+        return reduce(lambda a, b: a if a > b else b, filtered_col)
+    except TypeError as e:
+        raise TypeError(f"Cannot compute max: column contains non-numerical values. Error: {e}")
 
 
 def get_col_min(col: list):
@@ -20,8 +33,20 @@ def get_col_min(col: list):
 
     Returns:
         The minimum value in the column (numeric type).
+
+    Raises:
+        TypeError: If the column contains non-numerical values (strings).
+        ValueError: If the column is empty or contains only None values.
     """
-    return reduce(lambda a, b: a if a < b else b, col)
+    filtered_col = [x for x in col if x is not None]
+
+    if not filtered_col:
+        raise ValueError("Cannot compute min: column is empty or contains only None values")
+
+    try:
+        return reduce(lambda a, b: a if a < b else b, filtered_col)
+    except TypeError as e:
+        raise TypeError(f"Cannot compute min: column contains non-numerical values. Error: {e}")
 
 
 def get_col_mean(col: list):
@@ -33,15 +58,24 @@ def get_col_mean(col: list):
 
     Returns:
         The mean value of the column (float).
+
+    Raises:
+        TypeError: If the column contains non-numerical values (strings).
+        ValueError: If the column is empty or contains only None values.
     """
-    cnt = len(col)
-    Sum = 0
-    for num in col:
-        if num == None:
-            continue
-        Sum += num
-    mean = Sum / cnt
-    return mean
+    filtered_col = [x for x in col if x is not None]
+
+    if not filtered_col:
+        raise ValueError("Cannot compute mean: column is empty or contains only None values")
+
+    try:
+        Sum = 0
+        for num in filtered_col:
+            Sum += num
+        mean = Sum / len(filtered_col)
+        return mean
+    except TypeError as e:
+        raise TypeError(f"Cannot compute mean: column contains non-numerical values. Error: {e}")
 
 
 def get_col_median(col: list):
@@ -53,17 +87,27 @@ def get_col_median(col: list):
 
     Returns:
         The median value of the column (numeric type).
+
+    Raises:
+        TypeError: If the column contains non-numerical values (strings).
+        ValueError: If the column is empty or contains only None values.
     """
     values = [x for x in col if x is not None]
 
-    sortedCol = sorted(values)
-    lenn = len(sortedCol)
-    median = 0
-    if len(sortedCol) % 2 == 0:
-        median = (sortedCol[lenn // 2 - 1] + sortedCol[lenn // 2]) / 2
-    else:
-        median = sortedCol[lenn // 2]
-    return median
+    if not values:
+        raise ValueError("Cannot compute median: column is empty or contains only None values")
+
+    try:
+        sortedCol = sorted(values)
+        lenn = len(sortedCol)
+        median = 0
+        if len(sortedCol) % 2 == 0:
+            median = (sortedCol[lenn // 2 - 1] + sortedCol[lenn // 2]) / 2
+        else:
+            median = sortedCol[lenn // 2]
+        return median
+    except TypeError as e:
+        raise TypeError(f"Cannot compute median: column contains non-numerical values. Error: {e}")
 
 
 def get_col_mode(col: list):
