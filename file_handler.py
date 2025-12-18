@@ -76,3 +76,5 @@ def write_file(file_path, data:dict):
         for i in range(num_rows):
             row = [data[header][i] for header in headers]
             writer.writerow(row)
+
+        

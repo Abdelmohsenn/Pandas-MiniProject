@@ -1,4 +1,4 @@
-from file_handler import read_csv_file, read_dtype, write_file
+from file_handler import read_csv_file, read_dtype, write_file, count_nulls
 import pandas as pd
 def main():
     # TODO: Read data
@@ -6,13 +6,14 @@ def main():
     # print(dictvals)
     Data = read_csv_file('data/titanic.csv', dictvals)
     # print(Data)
-    df = pd.read_csv('data/test.csv')
 
     # write_file('data/test.csv', Data)
+    print(count_nulls(Data))
 
     # TODO: Fill missing values
     # Numeric columns → mean
     # Categorical columns → mode
+
 
 
     # TODO:Generate statistics file
