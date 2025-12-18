@@ -12,10 +12,30 @@ def read_csv_file(file_path, dtypes:dict):
               Missing values (empty strings) are replaced with None.
     
     """
-    with open(data_path, mode ='r') as file:
+    Data = {}
+    with open(file_path, mode ='r') as file:
         csvFile = csv.reader(file)
-        for lines in csvFile:
-            print(lines)
+        headers = next(csvFile)
+        cnt = 0
+        for header in headers:
+            Data[header] = []
+        for data in csvFile:
+            for i, val in enumerate(data, start=0):
+                if val == "":
+                    Data[headers[i]].append(None)  
+                else:              
+                    if dtypes[headers[i]] == 'int':
+                        Data[headers[i]].append(int(val)) 
+                        # print("Found int: ", val )
+                    elif dtypes[headers[i]] == 'float':
+                        # print("Found float: ", val )
+                        Data[headers[i]].append(float(val))  
+                    elif dtypes[headers[i]] == 'string':
+                        print("Found str: ", val, " in the header" + headers[i] )
+                        Data[headers[i]].append(str(val))      
+            # print("\n")
+        # print(Data)
+    return Data
 
 def read_dtype(file_path):
     """
@@ -26,8 +46,15 @@ def read_dtype(file_path):
 
     Returns:
         dict: A dictionary where keys are column names and values are data types ('int', 'float', 'string').
+
     """
-    pass
+    dictTypes = {}
+    with open(file_path, mode ='r') as file:
+        dtypes = csv.DictReader(file)
+        for lines in dtypes:
+            dictTypes[lines['column']] = lines['dtype']
+
+    return dictTypes
             
 def write_file(file_path, data:dict):
     """
