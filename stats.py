@@ -51,7 +51,9 @@ def get_col_median(col:list):
     Returns:
         The median value of the column (numeric type).
     """
-    sortedCol = sorted(col)
+    values = [x for x in col if x is not None]
+
+    sortedCol = sorted(values)
     lenn = len(sortedCol)
     median = 0
     if len(sortedCol) % 2 == 0:
@@ -78,11 +80,12 @@ def get_col_mode(col:list):
     for val in col:
         if val == None:
             continue
+
         if val in fr:
             fr[val] += 1
         else:
-            fr[val] = 1        
-  
+            fr[val] = 1   
+
         if fr[val] > max_count:
             max_count = fr[val]
             mode = val
@@ -101,8 +104,12 @@ def get_stat(data:dict, dtypes:dict, function):
         dict: A dictionary where keys are column names and values are the result
         of applying the function to that column. Only numerical columns are processed.
     """
-    pass
+    results = {}
+    for col_name, col in data.items():
+        if dtypes[col_name] == 'int' or dtypes[col_name] == 'float':
+            results[col_name] = function(col)
 
+    return results
 
 
 

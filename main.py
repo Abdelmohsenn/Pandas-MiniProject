@@ -9,7 +9,7 @@ def main():
     df = pd.read_csv('data/test.csv')
 
     # write_file('data/test.csv', Data)
-    
+
     # TODO: Fill missing values
     # Numeric columns → mean
     # Categorical columns → mode
