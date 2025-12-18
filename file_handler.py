@@ -1,3 +1,4 @@
+import csv
 def read_csv_file(file_path, dtypes:dict):
     """
     Read a CSV file and convert each column to the specified data type.
@@ -11,7 +12,10 @@ def read_csv_file(file_path, dtypes:dict):
               Missing values (empty strings) are replaced with None.
     
     """
-    pass
+    with open(data_path, mode ='r') as file:
+        csvFile = csv.reader(file)
+        for lines in csvFile:
+            print(lines)
 
 def read_dtype(file_path):
     """
