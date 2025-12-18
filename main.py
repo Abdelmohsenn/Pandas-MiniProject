@@ -18,7 +18,8 @@ def main():
     # Numeric columns → mean
     # Categorical columns → mode
     df.fillna('mean', 'mode')
-    print("Null Count: ", df.count_nulls())
+
+    print("Null Count after filling N/A: ", df.count_nulls())
 
     # TODO:Generate statistics file
     df.describe()
