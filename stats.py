@@ -8,7 +8,7 @@ def get_col_max(col:list):
     Returns:
         The maximum value in the column (numeric type).
     """
-    pass
+    return reduce(lambda a, b: a if a > b else b, col)
 
 def get_col_min(col:list):
     """
@@ -20,7 +20,7 @@ def get_col_min(col:list):
     Returns:
         The minimum value in the column (numeric type).
     """
-    pass
+    return reduce(lambda a, b: a if a < b else b, col)
 
 def get_col_mean(col:list):
     """
@@ -32,7 +32,14 @@ def get_col_mean(col:list):
     Returns:
         The mean value of the column (float).
     """
-    pass
+    cnt = len(col)
+    Sum = 0
+    for num in col:
+        if num == None:
+            continue
+        Sum+=num
+    mean = Sum / cnt
+    return mean
 
 def get_col_median(col:list):
     """
@@ -44,7 +51,15 @@ def get_col_median(col:list):
     Returns:
         The median value of the column (numeric type).
     """
-    pass
+    sortedCol = sorted(col)
+    lenn = len(sortedCol)
+    median = 0
+    if len(sortedCol) % 2 == 0:
+        median = (sortedCol[lenn//2 - 1] + sortedCol[lenn//2]) / 2
+    else:
+        median = sortedCol[lenn//2]
+    return median
+
     
 def get_col_mode(col:list):
     """
@@ -57,8 +72,22 @@ def get_col_mode(col:list):
         The mode value of the column. If multiple values have the same
         frequency, the first encountered is returned.
     """
-    pass
-        
+    fr = {}
+    mode = None
+    max_count = 0
+    for val in col:
+        if val == None:
+            continue
+        if val in fr:
+            fr[val] += 1
+        else:
+            fr[val] = 1        
+  
+        if fr[val] > max_count:
+            max_count = fr[val]
+            mode = val
+    return mode
+
 def get_stat(data:dict, dtypes:dict, function):
     """
     Apply a statistical function to all numerical columns in a dataset.

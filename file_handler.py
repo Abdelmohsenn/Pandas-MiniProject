@@ -67,4 +67,12 @@ def write_file(file_path, data:dict):
     Returns:
         None
     """
-    pass
+    headers = list(data.keys())
+    num_rows = len(next(iter(data.values())))
+
+    with open(file_path , 'w', newline='') as file:
+        writer = csv.writer(file)
+        writer.writerow(headers)
+        for i in range(num_rows):
+            row = [data[header][i] for header in headers]
+            writer.writerow(row)
